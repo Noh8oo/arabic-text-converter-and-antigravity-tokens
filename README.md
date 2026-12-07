@@ -1,19 +1,65 @@
-# محول ومصحح النصوص العربية + حاسبة توكن Antigravity
+# محول ومصحح النصوص العربية + حاسبة توكن Antigravity + إضافة Antigravity الرسمية
 
-مشروع عربي متكامل للطلاب وصناع المحتوى والمطورين (مكتمل عبر 4 أيام)، يضم **أداتين منفصلتين مترابطتين** تعملان مباشرة في المتصفح بدون مكتبات خارجية أو خادم خلفي، وبواجهة عربية كاملة (`RTL`) مع الوضعين النهاري والليلي.
-
-## الروابط المباشرة (GitHub Pages)
-
-- **المحرر الأساسي — محول ومصحح النصوص العربية:**
-  [https://noh8oo.github.io/arabic-text-converter-and-antigravity-tokens/](https://noh8oo.github.io/arabic-text-converter-and-antigravity-tokens/)
-- **الأداة المنفصلة المربوطة — حاسبة توكن Antigravity للنصوص العربية:**
-  [https://noh8oo.github.io/arabic-text-converter-and-antigravity-tokens/antigravity-tokens/](https://noh8oo.github.io/arabic-text-converter-and-antigravity-tokens/antigravity-tokens/)
+مشروع عربي متكامل للطلاب وصناع المحتوى والمطورين (مكتمل عبر 4 أيام)، يضم **أداتين ويب منفصلتين مترابطتين** تعملان محلياً في المتصفح بدون أي مكتبات خارجية، بالإضافة إلى **إضافة Antigravity (Plugin + MCP Server)** جاهزة للعمل فوراً بـ Node.js فقط (بدون `npm install`).
 
 ---
 
-## ماذا بنينا في هذا المشروع؟ (ملخص الأيام 1–4)
+## ⚡ التثبيت السريع لإضافة Antigravity (انسخ النص وألصقه في Antigravity)
 
-### 1) محول ومصحح النصوص العربية ([`index.html`](index.html))
+أسهل طريقة لإضافة حاسبة توكن العربية (`antigravity-arabic-tokens`) داخل **Google Antigravity** هي نسخ أحد الأمرين التاليين ولصقه مباشرة في محادثة Antigravity — الإضافة مكتفية ذاتياً 100% ولا تحتاج `npm install`:
+
+### النص العربي (انسخه وألصقه في Antigravity)
+
+```text
+ثبّت إضافة Antigravity المسماة antigravity-arabic-tokens من المستودع https://github.com/Noh8oo/arabic-text-converter-and-antigravity-tokens (المجلد plugins/antigravity-arabic-tokens) داخل مجلد إضافات Antigravity المحلي ~/.gemini/config/plugins/antigravity-arabic-tokens/ دون الحاجة لـ npm install (تعتمد على Node.js المدمج فقط)، ثم تحقق من تفعيل خادم MCP المسمى arabic-tokens وأدواته الخمس.
+```
+
+### English Prompt (Copy & Paste into Antigravity)
+
+```text
+Install the Antigravity plugin `antigravity-arabic-tokens` from https://github.com/Noh8oo/arabic-text-converter-and-antigravity-tokens (directory `plugins/antigravity-arabic-tokens/`) into `~/.gemini/config/plugins/antigravity-arabic-tokens/`. It is 100% self-contained pure Node.js (zero `npm install` required). Verify that the `arabic-tokens` MCP server and its 5 tools are loaded and ready.
+```
+
+<details>
+<summary>تثبيت يدوي بأمر واحد + تفعيل القياس الفعلي المجاني (GEMINI_API_KEY اختياري)</summary>
+
+- **Windows (PowerShell) — نسخ مجلد الإضافة فقط بعد تنزيل المستودع:**
+  ```powershell
+  Copy-Item -Recurse -Force ".\plugins\antigravity-arabic-tokens" "$HOME\.gemini\config\plugins\antigravity-arabic-tokens"
+  ```
+- **macOS / Linux:**
+  ```bash
+  mkdir -p ~/.gemini/config/plugins && cp -R ./plugins/antigravity-arabic-tokens ~/.gemini/config/plugins/antigravity-arabic-tokens
+  ```
+- **مفتاح `GEMINI_API_KEY` (اختياري):** تعمل أدوات التقدير والمقارنة والتخفيف والمحاكاة محلياً بدون أي مفتاح. للحصول على قياس فعلي 100% عبر أداة `count_tokens_exact` المجانية من Google AI Studio، احصل على مفتاح مجاني من `aistudio.google.com` واضبط متغير البيئة `GEMINI_API_KEY` (أو مرّر `apiKey` مباشرة عند استدعاء الأداة).
+
+</details>
+
+---
+
+## روابط ملفات المستودع (وإعداد GitHub Pages)
+
+- **المحرر الأساسي (محول ومصحح النصوص العربية):** [`./index.html`](./index.html)
+- **الحاسبة المنفصلة (حاسبة توكن Antigravity):** [`./antigravity-tokens/index.html`](./antigravity-tokens/index.html)
+- **إضافة Antigravity وخادم MCP:** [`./plugins/antigravity-arabic-tokens/plugin.json`](./plugins/antigravity-arabic-tokens/plugin.json)
+- **خطة العمل المكتملة (4 أيام):** [`./PLAN.md`](./PLAN.md)
+
+<details>
+<summary>لتشغيل صفحتي الويب مباشرة عبر GitHub Pages (تفعيل بنقرة واحدة لصاحب المستودع)</summary>
+
+1. افتح إعدادات Pages في المستودع: `https://github.com/Noh8oo/arabic-text-converter-and-antigravity-tokens/settings/pages`
+2. تحت **Build and deployment → Source** اختر **Deploy from a branch**، ثم اختر الفرع **`main`** والمجلد **`/ (root)`** واضغط **Save** (ملف `.nojekyll` مضاف مسبقاً).
+3. بعد دقيقة واحدة ستعمل الصفحتان مباشرة على:
+   - المحرر الرئيسي: `https://noh8oo.github.io/arabic-text-converter-and-antigravity-tokens/`
+   - حاسبة توكن Antigravity: `https://noh8oo.github.io/arabic-text-converter-and-antigravity-tokens/antigravity-tokens/`
+
+</details>
+
+---
+
+## ماذا بنينا في هذا المشروع؟ (ملخص الأيام 1–4 + إضافة Antigravity)
+
+### 1) محول ومصحح النصوص العربية ([`./index.html`](./index.html))
 
 أداة عملية لتحرير النصوص العربية وتنظيفها وتشكيلها وتصحيحها إملائياً:
 
@@ -33,28 +79,35 @@
   - **تشكيل محلي بدون إنترنت (Fallback):** معالج محلي كامل وخفيف بقاموس عبارات وأكثر من 470 كلمة شائعة وقواعد اللام الشمسية والقمرية والسوابق واللواحق والأوزان الصرفية.
   - **شريط الحركات اليدوي:** إدراج الحركات الثماني (`َ ُ ِ ْ ّ ً ٌ ٍ`) مباشرة عند موضع المؤشر.
 - **المقارنة، السجل، والاستيراد/التصدير (اليوم 4):**
-  - **عارض مقارنة قبل/بعد (`Before / After Diff`)** ملوّن وآمن ضد XSS (بترميز HTML كامل للخروج).
+  - **عارض مقارنة قبل/بعد (`Before / After Diff`)** ملوّن وآمن ضد XSS (`js/diff.js`).
   - **تراجع وإعادة (`Undo / Redo`)** مع اختصارات لوحة المفاتيح (`Ctrl+Z` و`Ctrl+Y` / `Ctrl+Shift+Z`).
   - تبديل الخط (`Amiri` / `Tajawal`)، تكبير وتصغير حجم الخط (`A-` / `A+`) مع الحفظ التلقائي.
   - استيراد ملفات `.txt` و`.md` بالزر أو **السحب والإفلات** مباشرة على المحرر، وحفظ الملفات بترميز `UTF-8 BOM` المتوافق مع Windows Notepad.
 
 ---
 
-### 2) حاسبة توكن Antigravity للنصوص العربية ([`antigravity-tokens/index.html`](antigravity-tokens/index.html))
+### 2) حاسبة توكن Antigravity للنصوص العربية ([`./antigravity-tokens/index.html`](./antigravity-tokens/index.html))
 
 أداة **منفصلة** تشارك التصميم ومفتاح Google AI Studio ونقل المسودة ثنائي الاتجاه مع المحرر الرئيسي، صُممت للإجابة بدقة عن سؤال: **كم يستهلك Antigravity على النصوص العربية مقارنة بالإنجليزية؟**
 
-- **تفصيل استهلاك الحروف والتشكيل:**
-  - حساب توزيع الأحرف وحصة كل فئة من التوكنات (الحروف العربية، التشكيل، التطويل، الإنجليزية، الأرقام والترقيم، المسافات).
-  - إظهار **الضريبة الإضافية للتشكيل** (`+توكن` ونسبة الزيادة) و**نصائح عملية** لتقليل الاستهلاك.
-  - زر **تخفيف التوكن بنقرة واحدة** لإزالة التشكيل والتطويل مع عرض التوفير المتوقع قبل التطبيق.
-- **مقارنة العربية مقابل الإنجليزية:**
-  - شريط مقارنة بصري ومؤشرات الكفاءة (`chars/token` و`tokens/char`) للغتين جنباً إلى جنب، مع **مضاعف الاستهلاك (`x Multiplier`)**.
-- **القياس الفعلي المجاني الثلاثي عبر Google AI Studio (`countTokens`):**
-  - قياس دقيق 100% ومجاني عبر `countTokens` لثلاث حالات دفعة واحدة (العربي بالتشكيل / العربي بدون تشكيل / الإنجليزي)، مع تخطي الطلبات المكررة تلقائياً، والعمل السلس بوضع التقدير المحلي عند عدم وجود مفتاح.
-- **محاكي استهلاك Antigravity والتقارير:**
-  - محاكي يومي وشهري (30 يوماً) حسب عدد الطلبات اليومية ونسبة الإخراج ونموذج Antigravity (`Gemini 4 Hydrogen`، `Gemini 3.8 Flash`، `Gemini 4 Neon`، و`Claude Sonnet/Opus 5.5` كتقدير)، مع توضيح نظام **الحصص المتجددة** (أسبوعياً في Free، وكل 5 ساعات في Pro/Ultra) مقابل **AI Credits الإضافية**.
-  - استيراد ملفات `.txt`/`.md` مباشرة (أو بالسحب والإفلات)، و**نسخ أو تصدير تقرير تكلفة منسّق (`.txt` UTF-8 BOM)**.
+- **تفصيل استهلاك الحروف والتشكيل:** توزيع الأحرف وحصة كل فئة من التوكنات، ضريبة التشكيل (`+توكن`)، نصائح عملية، وزر **تخفيف التوكن بنقرة واحدة**.
+- **مقارنة العربية مقابل الإنجليزية:** شريط مقارنة بصري ومؤشرات `chars/token` و`tokens/char` ومضاعف الاستهلاك (`x Multiplier`).
+- **القياس الفعلي المجاني الثلاثي (`countTokens`):** قياس دقيق 100% ومجاني لثلاث حالات دفعة واحدة (بالتشكيل / بدون تشكيل / الإنجليزي) عبر Google AI Studio مع تخطي الطلبات المكررة.
+- **محاكي استهلاك Antigravity والتقارير:** محاكي يومي/شهري لنماذج Antigravity وحساب تقدير AI Credits مقابل الحصص المتجددة (أسبوعياً في Free، وكل 5 ساعات في Pro/Ultra)، مع استيراد `.txt`/`.md` وتصدير/نسخ تقرير منسّق.
+
+---
+
+### 3) إضافة Antigravity وخادم MCP ([`./plugins/antigravity-arabic-tokens/`](./plugins/antigravity-arabic-tokens/plugin.json))
+
+إضافة مكتفية ذاتياً (Pure Node.js بدون أي حزم خارجية) توفر مهارة `arabic-token-counter` وخادم MCP (`arabic-tokens`) بخمس أدوات جاهزة داخل Antigravity:
+
+| الأداة (MCP Tool) | الوظيفة |
+| :--- | :--- |
+| `analyze_arabic_tokens` | تحليل وتقدير توكنات النص العربي وتفصيل أثر التشكيل والتطويل مع نصائح التوفير |
+| `compare_arabic_vs_english` | مقارنة استهلاك التوكن بين العربية والإنجليزية ومضاعف الاستهلاك وتكلفة نماذج Antigravity |
+| `strip_for_token_saving` | إزالة التشكيل والتطويل (`ـ`) وإرجاع النص المنظّف مع مقدار ونسبة التوفير |
+| `simulate_antigravity_usage` | محاكاة الاستهلاك اليومي والشهري (30 يوماً) وتقدير تكلفة تجاوز AI Credits |
+| `count_tokens_exact` | قياس فعلي 100% ومجاني عبر Google AI Studio `countTokens` لـ 3 حالات (يستخدم `apiKey` أو `GEMINI_API_KEY`) |
 
 ---
 
@@ -66,7 +119,7 @@
 ├── .gitignore                   # استثناء الملفات المؤقتة والبيئة
 ├── firebase.json                # إعداد اختياري للاستضافة على Firebase Hosting
 ├── PLAN.md                      # خطة العمل الكاملة (4 أيام — مكتملة)
-├── README.md                    # دليل المشروع وروابط GitHub Pages
+├── README.md                    # دليل المشروع وتثبيت إضافة Antigravity
 ├── server.js                    # خادم محلي خفيف (Node.js بدون مكتبات خارجية)
 ├── index.html                   # واجهة المشروع الأساسي (المحرر العربي)
 ├── shared/
@@ -83,12 +136,23 @@
 │   ├── index.html               # الواجهة المنفصلة لحاسبة توكن Antigravity
 │   ├── token-analyzer.js        # تفصيل التوكن، تخفيف النص، مقارنة العربية/الإنجليزية، المحاكاة، وتوليد التقرير
 │   └── app.js                   # منطق واجهة حاسبة التوكن والقياس الفعلي واستيراد/تصدير التقارير
+├── plugins/
+│   └── antigravity-arabic-tokens/
+│       ├── plugin.json          # بيانات إضافة Antigravity
+│       ├── mcp_config.json      # تهيئة خادم MCP عبر ${PLUGIN_ROOT}
+│       ├── server/
+│       │   ├── token-core.js    # نواة حساب التوكن المستقلة (Pure Node.js بدون تبعيات)
+│       │   └── mcp-server.js    # خادم MCP عبر stdio JSON-RPC 2.0 (5 أدوات)
+│       └── skills/
+│           └── arabic-token-counter/
+│               └── SKILL.md     # مهارة Antigravity لاستخدام أدوات التوكن العربي
 └── tests/
-    ├── day1-tests.js            # اختبارات اليوم 1 (6 اختبارات)
-    ├── day2-tests.js            # اختبارات اليوم 2 (21 اختباراً)
-    ├── day3-tests.js            # اختبارات اليوم 3 (12 اختباراً)
-    ├── day4-tests.js            # اختبارات اليوم 4 (9 اختبارات)
-    └── run-all-tests.js         # مشغّل شامل لجميع اختبارات الأيام 1–4 (48/48 اختباراً)
+    ├── day1-tests.js            # اختبارات اليوم 1
+    ├── day2-tests.js            # اختبارات اليوم 2
+    ├── day3-tests.js            # اختبارات اليوم 3
+    ├── day4-tests.js            # اختبارات اليوم 4
+    ├── plugin-tests.js          # اختبارات إضافة Antigravity وخادم MCP عبر stdio
+    └── run-all-tests.js         # مشغّل شامل لجميع الاختبارات
 ```
 
 ---
@@ -104,7 +168,7 @@
   - المحرر الرئيسي: `http://127.0.0.1:3000/`
   - حاسبة توكن Antigravity: `http://127.0.0.1:3000/antigravity-tokens/`
 
-## تشغيل الاختبارات الآلية (48/48 اختباراً)
+## تشغيل الاختبارات الآلية
 
 ```powershell
 node tests\run-all-tests.js

@@ -35,6 +35,7 @@ const SUITES = [
   'day2-tests.js',
   'day3-tests.js',
   'day4-tests.js',
+  'plugin-tests.js',
 ];
 
 let totalTestsPassed = 0;

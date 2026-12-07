@@ -1,0 +1,20 @@
+{
+  "name": "antigravity-arabic-tokens",
+  "displayName": "Arabic Token Calculator",
+  "version": "1.0.0",
+  "description": "Antigravity plugin & MCP server for estimating and measuring exact Arabic vs English token consumption, tashkeel overhead, and Antigravity model/AI Credits costs.",
+  "suggestedPrompts": [
+    "كم توكن يستهلك هذا النص العربي في Antigravity مقارنة بالإنجليزية؟",
+    "احسب أثر التشكيل والتطويل في هذا النص وكم توكن سأوفر عند إزالتهما",
+    "حاكِ استهلاك 50 طلباً يومياً على Gemini 4 Hydrogen وتكلفة AI Credits الشهرية"
+  ],
+  "author": {
+    "name": "Noh8oo",
+    "url": "https://github.com/Noh8oo"
+  },
+  "homepage": "https://github.com/Noh8oo/arabic-text-converter-and-antigravity-tokens",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Noh8oo/arabic-text-converter-and-antigravity-tokens"
+  }
+}
