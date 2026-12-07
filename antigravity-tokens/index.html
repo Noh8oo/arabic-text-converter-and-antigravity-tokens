@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة توكن Antigravity للنصوص العربية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <style>
+    .section-spacing {
+      margin-bottom: 16px;
+    }
+
+    .compare-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .compare-metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compare-metric-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .compare-metric-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .compare-metric-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .metric-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .metric-mini-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .metric-mini-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .count-pill strong {
+      color: var(--primary);
+    }
+
+    .count-pill.warn strong {
+      color: var(--accent);
+    }
+
+    .breakdown-row {
+      margin-bottom: 10px;
+    }
+
+    .breakdown-row-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+    }
+
+    .tips-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tips-list li {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--primary);
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .tips-list li.tip-warn {
+      border-right-color: var(--accent);
+    }
+
+    .sim-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 12px 0 14px;
+    }
+
+    .sim-control-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .sim-control-card label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip-btn.active-preset {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .chip-btn.active-preset {
+      color: #0b1412;
+    }
+
+    .sim-results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sim-result-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .sim-result-box.highlight {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .quota-callout {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <h1>
+          حاسبة توكن Antigravity للنصوص العربية
+          <span class="brand-badge accent">مكتمل — مشروع منفصل</span>
+        </h1>
+        <p class="brand-subtitle">
+          احسب كم يستهلك Antigravity على كل حرف عربي (مع التشكيل والتطويل وبدونهما) مقارنة بالإنجليزية، وقِس العدد الفعلي مجاناً عبر Google AI Studio
+        </p>
+      </div>
+
+      <div class="topbar-actions">
+        <nav class="nav-pills" aria-label="التنقل بين الأداتين">
+          <a href="../index.html" class="nav-pill">المحرر العربي</a>
+          <a href="index.html" class="nav-pill active">حاسبة توكن Antigravity</a>
+        </nav>
+        <button id="apiSettingsBtn" type="button" class="btn btn-soft">🔑 مفتاح countTokens</button>
+        <button id="themeToggleBtn" type="button" class="btn btn-soft">🌙 الوضع الليلي</button>
+      </div>
+    </header>
+
+    <div class="status-banner">
+      <div>
+        <span id="apiStatusDot" class="status-dot"></span>
+        <span id="apiStatusText">جاري فحص وضع الحساب...</span>
+      </div>
+      <div class="toolbar-group">
+        <button id="exactCountBtn" type="button" class="btn btn-primary btn-sm">⚡ قياس فعلي countTokens (مجاني)</button>
+        <button id="importTokenFileBtn" type="button" class="btn btn-sm">استيراد .txt</button>
+        <input id="importTokenFileInput" type="file" accept=".txt,.md,text/plain" hidden />
+        <button id="exportReportBtn" type="button" class="btn btn-sm">تصدير تقرير (.txt)</button>
+        <button id="copyReportBtn" type="button" class="btn btn-sm">نسخ التقرير</button>
+        <button id="importFromEditorBtn" type="button" class="btn btn-sm">جلب النص من المحرر</button>
+        <button id="sendToEditorBtn" type="button" class="btn btn-sm">فتح في المحرر ↗</button>
+      </div>
+    </div>
+
+    <!-- نتائج القياس الفعلي الثلاثي من Google AI Studio -->
+    <section id="exactComparisonBanner" class="exact-compare-banner" aria-live="polite">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+        <strong>✓ نتائج القياس الفعلي الثلاثي عبر Google AI Studio (countTokens)</strong>
+        <span id="exactComparisonMeta" class="muted-note"></span>
+      </div>
+      <div class="exact-compare-grid">
+        <div class="exact-compare-item">
+          <div class="exact-compare-label">العربي الحالي (بالتشكيل)</div>
+          <div id="exactArabicVal" class="exact-compare-value">0 توكن</div>
+        </div>
+        <div class="exact-compare-item">
+          <div class="exact-compare-label">العربي بدون تشكيل وتطويل</div>
+          <div id="exactStrippedVal" class="exact-compare-value">0 توكن</div>
+        </div>
+        <div class="exact-compare-item">
+          <div class="exact-compare-label">النص الإنجليزي المقارن</div>
+          <div id="exactEnglishVal" class="exact-compare-value">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- مؤشرات استهلاك التوكن -->
+    <section class="stats-grid" aria-label="نتائج حساب التوكن">
+      <div class="stat-card">
+        <div class="stat-label">
+          <span>إجمالي التوكنات</span>
+          <span id="statTokensModeBadge" class="badge-pill badge-estimate">تقدير محلي</span>
+        </div>
+        <div id="statTotalTokens" class="stat-value">0</div>
+        <div class="stat-sub">يُحسب فوريّاً مع إمكانية القياس الدقيق عبر API</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">تكلفة الحرف العربي الواحد</div>
+        <div id="statArabicPerChar" class="stat-value small-text">0 توكن/حرف</div>
+        <div id="statArabicCharsSub" class="stat-sub">0 حرف عربي • 0 حرف لكل توكن</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">أثر التشكيل على التوكن</div>
+        <div id="statTashkeelTax" class="stat-value small-text">+0 توكن</div>
+        <div id="statTashkeelSub" class="stat-sub">0 حركة تشكيل</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">مضاعف العربية مقابل الإنجليزية</div>
+        <div id="statMultiplier" class="stat-value">1x</div>
+        <div id="statMultiplierSub" class="stat-sub">الإنجليزية تقارب 0.25 توكن/حرف (~4 أحرف/توكن)</div>
+      </div>
+    </section>
+
+    <!-- مقارنة النص العربي مقابل الإنجليزي -->
+    <section class="two-col-grid">
+      <div class="card">
+        <div class="editor-header">
+          <strong>النص العربي المراد فحصه</strong>
+          <div class="sample-chips">
+            <button id="loadPlainCompareBtn" type="button" class="chip-btn">مثال بدون تشكيل</button>
+            <button id="loadDiacritizedCompareBtn" type="button" class="chip-btn">نفس المثال بالتشكيل</button>
+            <button id="loadTatweelSampleBtn" type="button" class="chip-btn">مثال بتشكيل وتطويل</button>
+          </div>
+        </div>
+        <textarea
+          id="tokenInput"
+          class="arabic-textarea"
+          dir="rtl"
+          style="min-height: 190px;"
+          placeholder="اكتب أو الصق النص العربي هنا لحساب توكن Antigravity..."
+        ></textarea>
+      </div>
+
+      <div class="card">
+        <div class="editor-header">
+          <strong>مكافئ إنجليزي للمقارنة (اختياري)</strong>
+          <span class="muted-note">لقياس الفرق لنفس المعنى</span>
+        </div>
+        <textarea
+          id="englishCompareInput"
+          class="arabic-textarea font-ui"
+          dir="ltr"
+          style="min-height: 190px;"
+          placeholder="Paste the English translation here to compare token count..."
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- تفصيل استهلاك الحروف العربية والتشكيل + زر تخفيف التوكن -->
+    <section class="card section-spacing" aria-label="تفصيل استهلاك الحروف العربية والتشكيل">
+      <div class="editor-header">
+        <div>
+          <strong>تفصيل استهلاك الحروف العربية والتشكيل</strong>
+          <div id="stripSavingsHint" class="muted-note">
+            يعرض توزيع الأحرف وحصة كل فئة من إجمالي التوكنات مع نصائح عملية للتوفير
+          </div>
+        </div>
+        <button id="stripTokenSavingBtn" type="button" class="btn btn-accent">
+          ✨ تخفيف التوكن (إزالة التشكيل والتطويل)
+        </button>
+      </div>
+
+      <div id="breakdownSummaryPills" class="pills-row"></div>
+
+      <div class="two-col-grid" style="margin-bottom: 0;">
+        <div>
+          <strong style="display: block; font-size: 0.9rem; margin-bottom: 10px;">توزيع التوكنات حسب نوع الحرف</strong>
+          <div id="breakdownCategoriesList"></div>
+        </div>
+
+        <div>
+          <strong style="display: block; font-size: 0.9rem; margin-bottom: 6px;">نصائح عملية لتقليل استهلاك التوكن</strong>
+          <ul id="optimizationTipsList" class="tips-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط المقارنة البصري ومؤشرات الكفاءة جنباً إلى جنب -->
+    <section class="card section-spacing" aria-label="مقارنة العربية مقابل الإنجليزية">
+      <div class="editor-header" style="margin-bottom: 10px;">
+        <strong>مقارنة الاستهلاك البصرية (العربية vs الإنجليزية)</strong>
+        <span id="compareGapNote" class="muted-note"></span>
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px;">
+          <span>النص العربي</span>
+          <span id="arCompareLabel">0 توكن</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="arCompareBar" class="progress-bar-fill accent" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px;">
+          <span>النص الإنجليزي (أو المكافئ)</span>
+          <span id="enCompareLabel">0 توكن</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="enCompareBar" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="compare-metrics-grid">
+        <div class="compare-metric-box">
+          <div class="compare-metric-title">
+            <span>كفاءة النص العربي</span>
+            <span class="badge-pill badge-estimate">عربي</span>
+          </div>
+          <div class="compare-metric-pair">
+            <div class="metric-mini">
+              <div class="metric-mini-label">حرف لكل توكن (chars/token)</div>
+              <div id="arCharsPerTokenVal" class="metric-mini-value">0</div>
+            </div>
+            <div class="metric-mini">
+              <div class="metric-mini-label">توكن لكل حرف (tokens/char)</div>
+              <div id="arTokensPerCharVal" class="metric-mini-value">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-metric-box">
+          <div class="compare-metric-title">
+            <span>كفاءة النص الإنجليزي</span>
+            <span class="badge-pill badge-exact">English</span>
+          </div>
+          <div class="compare-metric-pair">
+            <div class="metric-mini">
+              <div class="metric-mini-label">حرف لكل توكن (chars/token)</div>
+              <div id="enCharsPerTokenVal" class="metric-mini-value">0</div>
+            </div>
+            <div class="metric-mini">
+              <div class="metric-mini-label">توكن لكل حرف (tokens/char)</div>
+              <div id="enTokensPerCharVal" class="metric-mini-value">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- محاكي استهلاك Antigravity اليومي/الشهري -->
+    <section class="card section-spacing" aria-label="محاكي استهلاك Antigravity اليومي والشهري">
+      <div class="editor-header">
+        <div>
+          <strong>محاكي استهلاك Antigravity اليومي / الشهري</strong>
+          <div id="simModelRateNote" class="muted-note">
+            يحسب الاستهلاك بناءً على طول النص الحالي في المحرر وعدد الطلبات اليومية
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-controls-grid">
+        <div class="sim-control-card">
+          <label for="simCallsPerDayInput">عدد الطلبات (Prompts) يومياً</label>
+          <input id="simCallsPerDayInput" type="number" class="text-input" min="1" max="10000" value="25" dir="ltr" />
+          <div class="preset-row">
+            <button type="button" class="chip-btn sim-preset-btn" data-calls="10">10 / يوم</button>
+            <button type="button" class="chip-btn sim-preset-btn active-preset" data-calls="25">25 / يوم</button>
+            <button type="button" class="chip-btn sim-preset-btn" data-calls="50">50 / يوم</button>
+            <button type="button" class="chip-btn sim-preset-btn" data-calls="100">100 / يوم</button>
+          </div>
+        </div>
+
+        <div class="sim-control-card">
+          <label for="simModelSelect">نموذج Antigravity للمحاكاة</label>
+          <select id="simModelSelect" class="select-input"></select>
+          <div class="muted-note" style="margin-top: 8px;">الأسعار مطابقة لجدول النماذج الموثق أدناه</div>
+        </div>
+
+        <div class="sim-control-card">
+          <label for="simOutputRatioSelect">نسبة الإخراج إلى الإدخال (Output Ratio)</label>
+          <select id="simOutputRatioSelect" class="select-input">
+            <option value="0.5">0.5x — إجابات مختصرة</option>
+            <option value="1">1.0x — إجابات متوازنة</option>
+            <option value="1.5" selected>1.5x — محادثة وتطوير (افتراضي)</option>
+            <option value="2">2.0x — شرح وتوليد كود مفصل</option>
+            <option value="3">3.0x — تقارير ومخرجات مطوّلة</option>
+          </select>
+          <div class="muted-note" style="margin-top: 8px;">تكلفة الإخراج عادةً 5 أضعاف الإدخال</div>
+        </div>
+      </div>
+
+      <div class="sim-results-grid">
+        <div class="sim-result-box">
+          <div class="stat-label">إجمالي التوكنات اليومية</div>
+          <div id="simDailyTokens" class="stat-value small-text">0</div>
+          <div id="simDailyBreakdown" class="stat-sub">إدخال: 0 • إخراج: 0</div>
+        </div>
+
+        <div class="sim-result-box">
+          <div class="stat-label">إجمالي التوكنات الشهرية (30 يوماً)</div>
+          <div id="simMonthlyTokens" class="stat-value small-text">0</div>
+          <div id="simMonthlyBreakdown" class="stat-sub">إدخال: 0 • إخراج: 0</div>
+        </div>
+
+        <div class="sim-result-box">
+          <div class="stat-label">تقدير تجاوز AI Credits يومياً</div>
+          <div id="simDailyUsd" class="stat-value small-text">$0.0000</div>
+          <div class="stat-sub">يُخصم فقط بعد استنفاد الحصة المتجددة</div>
+        </div>
+
+        <div class="sim-result-box highlight">
+          <div class="stat-label">تقدير تجاوز AI Credits شهرياً</div>
+          <div id="simMonthlyUsd" class="stat-value small-text">$0.0000</div>
+          <div class="stat-sub">مجموع 30 يوماً عند الدفع بالرصيد الإضافي</div>
+        </div>
+      </div>
+
+      <div id="simQuotaExplanation" class="quota-callout">
+        <strong>ملاحظة حول نظام الحصص في Antigravity:</strong>
+        تعمل خطط Antigravity أولاً بنظام <strong>الحصص المتجددة</strong> (تتجدد <strong>أسبوعياً</strong> في الخطة المجانية Free، و<strong>كل 5 ساعات</strong> في خطط Pro و Ultra). الأرقام الدولارية أعلاه تمثّل تكلفة <strong>AI Credits الإضافية (Overage)</strong> في حال استنفدت حصتك المتجددة وأكملت العمل على الرصيد المدفوع.
+      </div>
+    </section>
+
+    <!-- جدول تسعيرة نماذج Antigravity -->
+    <section class="card">
+      <div class="editor-header">
+        <div>
+          <strong>تقدير تكلفة وحصة نماذج Antigravity</strong>
+          <div class="muted-note">
+            يعمل Antigravity بنظام حصص متجددة (أسبوعياً في الخطة المجانية، وكل 5 ساعات في Pro و Ultra) تُوزَن حسب تسعيرة النموذج؛ وعند تجاوز الحصة يُخصم من <strong>AI Credits</strong> وفق هذه الأسعار:
+          </div>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>النموذج في Antigravity</th>
+              <th>دقة العدّ</th>
+              <th>السعر لكل 1M توكن</th>
+              <th>تكلفة هذا النص (إدخال)</th>
+              <th>تكلفة مثيله (إخراج) وملاحظات</th>
+            </tr>
+          </thead>
+          <tbody id="modelsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- نافذة مفتاح Google AI Studio -->
+  <div id="apiModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-card">
+      <h2 id="apiModalTitle">ربط القياس الفعلي المجاني (Google AI Studio)</h2>
+      <p class="muted-note">
+        نقطة <code>countTokens</code> في Google AI Studio مجانية بالكامل (دون خصم رصيد)، وتُرجع العدد الدقيق للتوكنات العربية في نماذج Gemini التي يعتمد عليها Antigravity. يُشارك المفتاح تلقائياً مع المحرر الرئيسي.
+      </p>
+
+      <div class="form-group">
+        <label for="apiKeyInput">مفتاح Google AI Studio API Key</label>
+        <input id="apiKeyInput" type="password" class="text-input" dir="ltr" placeholder="AIza..." />
+      </div>
+
+      <div class="form-group">
+        <label for="apiModelSelect">نموذج Gemini للقياس الفعلي</label>
+        <select id="apiModelSelect" class="select-input"></select>
+      </div>
+
+      <div class="toolbar-group" style="margin-top: 16px; justify-content: space-between;">
+        <button id="clearApiKeyBtn" type="button" class="btn btn-sm">حذف المفتاح</button>
+        <div class="toolbar-group">
+          <button id="closeApiModalBtn" type="button" class="btn">إلغاء</button>
+          <button id="saveApiModalBtn" type="button" class="btn btn-primary">حفظ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../shared/gemini-client.js"></script>
+  <script src="token-analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
