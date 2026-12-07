@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محول ومصحح النصوص العربية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <h1>
+          محول ومصحح النصوص العربية
+          <span class="brand-badge">مكتمل — 4 أيام</span>
+        </h1>
+        <p class="brand-subtitle">
+          أداة للطلاب وصناع المحتوى — العدادات الفورية، وقت القراءة، التشكيل عبر Google AI Studio، والربط مع أداة توكن Antigravity
+        </p>
+      </div>
+
+      <div class="topbar-actions">
+        <nav class="nav-pills" aria-label="التنقل بين الأداتين">
+          <a href="index.html" class="nav-pill active">المحرر العربي</a>
+          <a href="antigravity-tokens/index.html" class="nav-pill">حاسبة توكن Antigravity</a>
+        </nav>
+        <button id="apiSettingsBtn" type="button" class="btn btn-soft">🔑 إعدادات API المجاني</button>
+        <button id="themeToggleBtn" type="button" class="btn btn-soft">🌙 الوضع الليلي</button>
+      </div>
+    </header>
+
+    <div class="status-banner">
+      <div>
+        <span id="apiStatusDot" class="status-dot"></span>
+        <span id="apiStatusText">جاري فحص حالة الربط...</span>
+      </div>
+      <div id="liveTokenPreview" class="muted-note">تقدير توكن Antigravity: 0 توكن</div>
+    </div>
+
+    <!-- بطاقات الإحصائيات الفورية (اليوم الأول) -->
+    <section class="stats-grid" aria-label="إحصائيات النص الفورية">
+      <div class="stat-card">
+        <div class="stat-label">عدد الكلمات</div>
+        <div id="statWords" class="stat-value">0</div>
+        <div class="stat-sub">يُحسب تلقائياً دون عدّ التشكيل ككلمات</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">الأحرف (بدون مسافات)</div>
+        <div id="statCharsNoSpace" class="stat-value">0</div>
+        <div id="statCharsSub" class="stat-sub">مع المسافات: 0 • بدون تشكيل: 0</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">الجمل والفقرات</div>
+        <div id="statStructure" class="stat-value small-text">0 جملة</div>
+        <div id="statStructureSub" class="stat-sub">0 فقرة</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">
+          <span>وقت القراءة</span>
+          <select id="readingWpmSelect" class="inline-select" aria-label="سرعة القراءة">
+            <option value="150">بطيئة (150 ك/د)</option>
+            <option value="180" selected>متوسطة (180 ك/د)</option>
+            <option value="220">سريعة (220 ك/د)</option>
+          </select>
+        </div>
+        <div id="statReadingTime" class="stat-value small-text">0 ثانية</div>
+        <div class="stat-sub">تقدير القراءة الصامتة للطلاب</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">وقت الإلقاء (130 ك/د)</div>
+        <div id="statSpeakingTime" class="stat-value small-text">0 ثانية</div>
+        <div class="stat-sub">مفيد لصناع المحتوى والفيديو</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">نسبة التشكيل</div>
+        <div id="statDiacritization" class="stat-value">0%</div>
+        <div class="stat-sub">نسبة الحروف المشكّلة من النص</div>
+      </div>
+    </section>
+
+    <!-- شريط الأدوات -->
+    <section class="card toolbar-card">
+      <div class="toolbar-groups">
+        <div class="toolbar-group">
+          <span class="group-title">التشكيل (API + محلي):</span>
+          <button id="apiDiacritizeFullBtn" type="button" class="btn btn-primary">✨ تشكيل كامل (API)</button>
+          <button id="apiDiacritizeLightBtn" type="button" class="btn">تشكيل خفيف (API)</button>
+          <button id="localDiacritizeFullBtn" type="button" class="btn btn-sm">تشكيل محلي</button>
+          <button id="localDiacritizeLightBtn" type="button" class="btn btn-sm">تشكيل محلي خفيف</button>
+        </div>
+
+        <div class="toolbar-group">
+          <span class="group-title">أدوات التحويل والتصحيح:</span>
+          <button id="correctSpellingBtn" type="button" class="btn btn-primary btn-sm">✓ تصحيح إملائي شامل</button>
+          <button id="stripDiacriticsBtn" type="button" class="btn btn-sm">إزالة التشكيل</button>
+          <button id="removeTatweelBtn" type="button" class="btn btn-sm">إزالة التطويل (ـ)</button>
+          <button id="toArabicNumeralsBtn" type="button" class="btn btn-sm">أرقام عربية (٠-٩)</button>
+          <button id="toEnglishNumeralsBtn" type="button" class="btn btn-sm">أرقام إنجليزية (0-9)</button>
+          <button id="cleanPunctBtn" type="button" class="btn btn-sm">تنظيف المسافات والترقيم</button>
+          <button id="normalizeAlefBtn" type="button" class="btn btn-sm">توحيد الهمزات</button>
+        </div>
+
+        <div class="toolbar-group">
+          <button id="openTokenToolBtn" type="button" class="btn btn-accent">
+            📊 حساب توكن Antigravity لهذا النص
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- تقرير التصحيح الإملائي الشامل -->
+    <section id="correctionReport" class="correction-report" aria-live="polite">
+      <div class="correction-report-header">
+        <span id="correctionReportTitle">تقرير التصحيح الإملائي</span>
+        <button id="closeCorrectionReportBtn" type="button" class="btn btn-sm">إغلاق</button>
+      </div>
+      <div id="correctionReportChips" class="correction-report-chips"></div>
+    </section>
+
+    <!-- المحرر الرئيسي -->
+    <section class="card">
+      <div class="editor-header">
+        <div class="sample-chips">
+          <span class="group-title">جرّب مثالاً:</span>
+          <button type="button" class="chip-btn" data-sample="student">فقرة طلابية</button>
+          <button type="button" class="chip-btn" data-sample="creator">سكريبت صانع محتوى</button>
+          <button type="button" class="chip-btn" data-sample="diacritized">نص مُشكّل</button>
+        </div>
+
+        <div class="toolbar-group">
+          <button id="fontToggleBtn" type="button" class="btn btn-sm">الخط: أميري (للتشكيل)</button>
+          <button id="fontDecBtn" type="button" class="btn btn-sm" title="تصغير الخط">A-</button>
+          <button id="fontIncBtn" type="button" class="btn btn-sm" title="تكبير الخط">A+</button>
+          <button id="undoBtn" type="button" class="btn btn-sm" disabled title="تراجع (Ctrl+Z)">تراجع</button>
+          <button id="redoBtn" type="button" class="btn btn-sm" disabled title="إعادة (Ctrl+Y)">إعادة</button>
+          <button id="diffToggleBtn" type="button" class="btn btn-sm">مقارنة قبل/بعد</button>
+          <button id="setBaselineBtn" type="button" class="btn btn-sm" title="تثبيت النص الحالي كنقطة مقارنة">تثبيت كأصل</button>
+          <button id="importBtn" type="button" class="btn btn-sm">استيراد .txt</button>
+          <input id="importFileInput" type="file" accept=".txt,.md,text/plain" hidden />
+          <button id="copyBtn" type="button" class="btn btn-sm">نسخ</button>
+          <button id="exportBtn" type="button" class="btn btn-sm">حفظ .txt</button>
+          <button id="clearBtn" type="button" class="btn btn-sm">مسح</button>
+        </div>
+      </div>
+
+      <!-- شريط الحركات اليدوي -->
+      <div id="harakatBar" class="harakat-bar" aria-label="شريط إدراج الحركات اليدوي">
+        <span class="harakat-bar-label">شريط الحركات اليدوي (أدرج عند المؤشر):</span>
+      </div>
+
+      <textarea
+        id="mainEditor"
+        class="arabic-textarea"
+        dir="rtl"
+        placeholder="اكتب أو الصق النص العربي هنا (أو اسحب ملف .txt وأفلته داخل المحرر) لتظهر الإحصائيات ووقت القراءة وتقدير توكن Antigravity فوراً..."
+      ></textarea>
+
+      <!-- لوحة مقارنة قبل/بعد (Before/After Diff) -->
+      <div id="diffPanel" class="diff-panel" aria-live="polite">
+        <div class="diff-panel-header">
+          <strong>مقارنة قبل / بعد التعديل</strong>
+          <span id="diffSummary" class="muted-note">لا توجد تعديلات مقارنة بالأصل المثبّت</span>
+        </div>
+        <div id="diffOutput" class="diff-output" dir="rtl"></div>
+      </div>
+
+      <div class="editor-footer">
+        <span>يعمل المحرر محلياً في المتصفح، ويتم استدعاء Google AI Studio فقط عند الضغط على أزرار التشكيل بالـ API.</span>
+        <span>المشروع المنفصل: <a href="antigravity-tokens/index.html" style="color: var(--primary); font-weight: 700;">فتح حاسبة توكن Antigravity ↗</a></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- نافذة إعدادات Google AI Studio المجاني -->
+  <div id="apiModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-card">
+      <h2 id="apiModalTitle">إعدادات Google AI Studio API (مجاني)</h2>
+      <p class="muted-note">
+        يمكن لأي مستخدم الحصول على مفتاح API مجاني من <strong>aistudio.google.com</strong> (بدون بطاقة بنكية، ضمن حدود الاستخدام المجاني). يُحفظ المفتاح في متصفحك فقط ويُشارك تلقائياً مع حاسبة توكن Antigravity.
+      </p>
+
+      <div class="form-group">
+        <label for="apiKeyInput">مفتاح Google AI Studio API Key</label>
+        <input id="apiKeyInput" type="password" class="text-input" dir="ltr" placeholder="AIza..." />
+      </div>
+
+      <div class="form-group">
+        <label for="apiModelSelect">النموذج المستخدم للتشكيل وقياس التوكن</label>
+        <select id="apiModelSelect" class="select-input"></select>
+      </div>
+
+      <div class="toolbar-group" style="margin-top: 16px; justify-content: space-between;">
+        <button id="clearApiKeyBtn" type="button" class="btn btn-sm">حذف المفتاح</button>
+        <div class="toolbar-group">
+          <button id="closeApiModalBtn" type="button" class="btn">إلغاء</button>
+          <button id="saveApiModalBtn" type="button" class="btn btn-primary">حفظ الإعدادات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="shared/gemini-client.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/converter.js"></script>
+  <script src="js/corrector.js"></script>
+  <script src="js/diacritizer.js"></script>
+  <script src="js/diff.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
